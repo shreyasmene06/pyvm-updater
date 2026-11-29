@@ -170,6 +170,7 @@ def main():
                     "--no-config",
                     "build",
                     "--no-build-isolation",
+                    "--no-create-gitignore",
                     "--python",
                     sys.executable,
                     "--out-dir",
