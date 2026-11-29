@@ -1,9 +1,9 @@
 #!/bin/bash
-# Installation script for pyvm (Python Version Manager)
+# Installation script for PyRehearse
 # Works on Linux and macOS
 
 echo "=================================================="
-echo "  Installing Python Version Manager (pyvm)"
+echo "  Installing PyRehearse"
 echo "=================================================="
 echo ""
 
@@ -37,7 +37,7 @@ if [ $? -ne 0 ]; then
 fi
 
 echo ""
-echo "📥 Installing pyvm from current directory..."
+echo "📥 Installing pyrehearse from current directory..."
 echo ""
 
 # Install in editable mode
@@ -49,15 +49,15 @@ if [ $? -eq 0 ]; then
     echo "  ✅ Installation successful!"
     echo "=================================================="
     echo ""
-    echo "You can now use the 'pyvm' command:"
-    echo "  pyvm          - Check Python version"
-    echo "  pyvm check    - Check Python version"
-    echo "  pyvm update   - Update Python"
-    echo "  pyvm info     - Show system info"
-    echo "  pyvm --help   - Show help"
+    echo "You can now use the 'pyrehearse' command:"
+    echo "  pyrehearse          - Check Python version"
+    echo "  pyrehearse check    - Check Python version"
+    echo "  pyrehearse update   - Update Python"
+    echo "  pyrehearse info     - Show system info"
+    echo "  pyrehearse --help   - Show help"
     echo ""
     echo "Note: You may need to add ~/.local/bin to your PATH"
-    echo "      if 'pyvm' command is not found."
+    echo "      if 'pyrehearse' command is not found."
     echo ""
 else
     echo ""

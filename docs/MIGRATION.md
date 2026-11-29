@@ -1,11 +1,11 @@
 # Rehearse a Python upgrade
 
-`pyvm migrate` tests the same committed source on two Python runtimes, with the exact same dependency pins. If the baseline passes and dependencies fail on the target, `--rehearse` asks uv for a candidate lock and reruns the tests with it. The original checkout and its lockfile stay intact.
+`pyrehearse migrate` tests the same committed source on two Python runtimes, with the exact same dependency pins. If the baseline passes and dependencies fail on the target, `--rehearse` asks uv for a candidate lock and reruns the tests with it. The original checkout and its lockfile stay intact.
 
 You need Linux x86-64, Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), and both standard CPython runtimes already installed. The command was tested with uv 0.9.8. Your tests must run from the source checkout using the dependencies already installed for that run. Include test dependencies such as pytest in the lock.
 
 ```bash
-pyvm migrate --from 3.12 --to 3.13 \
+pyrehearse migrate --from 3.12 --to 3.13 \
   --lock requirements.lock.txt \
   --requirements requirements.in --rehearse \
   -- python -m pytest -q

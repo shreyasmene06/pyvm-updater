@@ -1,11 +1,11 @@
 # Project Structure
 
-This document describes the organization of the pyvm-updater codebase.
+This document describes the organization of the pyrehearse codebase.
 
 ## Directory Layout
 
 ```
-pyvm-updater/
+pyrehearse/
 ├── pyproject.toml              # Package configuration and dependencies
 ├── README.md                   # Main documentation
 ├── CHANGELOG.md                # Version history
@@ -67,19 +67,19 @@ pyvm-updater/
 
 | Command | Description |
 |---------|-------------|
-| `pyvm check` | Check current Python version against latest |
-| `pyvm list` | List available Python versions |
-| `pyvm install <version>` | Install a specific Python version |
-| `pyvm update` | Update to the latest Python version |
-| `pyvm remove <version>` | Remove an installed Python version |
-| `pyvm rollback` | Undo the last installation |
-| `pyvm config` | View or manage configuration |
-| `pyvm venv create <name>` | Create a virtual environment |
-| `pyvm venv list` | List virtual environments |
-| `pyvm venv activate <name>` | Show activation command |
-| `pyvm venv remove <name>` | Remove a virtual environment |
-| `pyvm tui` | Launch interactive TUI |
-| `pyvm info` | Show system information |
+| `pyrehearse check` | Check current Python version against latest |
+| `pyrehearse list` | List available Python versions |
+| `pyrehearse install <version>` | Install a specific Python version |
+| `pyrehearse update` | Update to the latest Python version |
+| `pyrehearse remove <version>` | Remove an installed Python version |
+| `pyrehearse rollback` | Undo the last installation |
+| `pyrehearse config` | View or manage configuration |
+| `pyrehearse venv create <name>` | Create a virtual environment |
+| `pyrehearse venv list` | List virtual environments |
+| `pyrehearse venv activate <name>` | Show activation command |
+| `pyrehearse venv remove <name>` | Remove a virtual environment |
+| `pyrehearse tui` | Launch interactive TUI |
+| `pyrehearse info` | Show system information |
 
 ## Configuration
 
@@ -143,8 +143,8 @@ pytest tests/test_utils.py -v
 
 ```bash
 # Clone repository
-git clone https://github.com/shreyasmene06/pyvm-updater.git
-cd pyvm-updater
+git clone https://github.com/shreyasmene06/pyrehearse.git
+cd pyrehearse
 
 # Create virtual environment
 python3 -m venv .venv

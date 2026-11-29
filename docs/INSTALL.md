@@ -1,6 +1,6 @@
 # Installation Guide
 
-This guide covers all installation methods for pyvm-updater.
+This guide covers all installation methods for pyrehearse.
 
 ## Requirements
 
@@ -14,14 +14,14 @@ This guide covers all installation methods for pyvm-updater.
 ### From PyPI
 
 ```bash
-pip install --user pyvm-updater
+pip install --user pyrehearse
 ```
 
 ### From GitHub
 
 ```bash
-git clone https://github.com/shreyasmene06/pyvm-updater.git
-cd pyvm-updater
+git clone https://github.com/shreyasmene06/pyrehearse.git
+cd pyrehearse
 pip install --user .
 ```
 
@@ -32,7 +32,7 @@ pip install --user .
 This installs the package in your user directory without requiring admin privileges.
 
 ```bash
-pip install --user pyvm-updater
+pip install --user pyrehearse
 ```
 
 ### Method 2: pipx (Best for CLI tools)
@@ -44,8 +44,8 @@ pipx installs Python applications in isolated environments.
 sudo apt install pipx    # Ubuntu/Debian
 brew install pipx        # macOS
 
-# Install pyvm-updater
-pipx install pyvm-updater
+# Install pyrehearse
+pipx install pyrehearse
 
 # Ensure PATH is configured
 pipx ensurepath
@@ -55,17 +55,17 @@ pipx ensurepath
 
 ```bash
 # Create virtual environment
-python3 -m venv pyvm-env
-source pyvm-env/bin/activate
+python3 -m venv pyrehearse-env
+source pyrehearse-env/bin/activate
 
 # Install
-pip install pyvm-updater
+pip install pyrehearse
 ```
 
 ### Method 4: System-wide (Requires admin)
 
 ```bash
-sudo pip install pyvm-updater
+sudo pip install pyrehearse
 ```
 
 ### Method 5: Development Install
@@ -73,8 +73,8 @@ sudo pip install pyvm-updater
 For contributors and developers:
 
 ```bash
-git clone https://github.com/shreyasmene06/pyvm-updater.git
-cd pyvm-updater
+git clone https://github.com/shreyasmene06/pyrehearse.git
+cd pyrehearse
 pip install -e ".[dev]"
 ```
 
@@ -101,66 +101,66 @@ On Ubuntu 23.04+ and Debian 12+, the system Python is protected. Use one of thes
 
 ```bash
 # Option 1: User install
-pip install --user pyvm-updater
+pip install --user pyrehearse
 
 # Option 2: Use pipx
 sudo apt install pipx
-pipx install pyvm-updater
+pipx install pyrehearse
 
 # Option 3: Virtual environment
-python3 -m venv ~/.local/pyvm-env
-~/.local/pyvm-env/bin/pip install pyvm-updater
+python3 -m venv ~/.local/pyrehearse-env
+~/.local/pyrehearse-env/bin/pip install pyrehearse
 ```
 
 ### Linux (Fedora/RHEL/CentOS)
 
 ```bash
-pip install --user pyvm-updater
+pip install --user pyrehearse
 ```
 
 ### macOS
 
 ```bash
-pip3 install --user pyvm-updater
+pip3 install --user pyrehearse
 ```
 
 If you have Homebrew:
 
 ```bash
 brew install pipx
-pipx install pyvm-updater
+pipx install pyrehearse
 ```
 
 ### Windows
 
 ```bash
-pip install pyvm-updater
+pip install pyrehearse
 ```
 
 If you encounter permission issues, try:
 
 ```bash
-pip install --user pyvm-updater
+pip install --user pyrehearse
 ```
 
 ## Verify Installation
 
-After installation, verify pyvm is working:
+After installation, verify pyrehearse is working:
 
 ```bash
 # Check version
-pyvm --version
+pyrehearse --version
 
 # Check Python version
-pyvm check
+pyrehearse check
 
 # Show help
-pyvm --help
+pyrehearse --help
 ```
 
 ## PATH Configuration
 
-If `pyvm` command is not found after installation, add the installation directory to your PATH.
+If `pyrehearse` command is not found after installation, add the installation directory to your PATH.
 
 ### Linux/macOS
 
@@ -183,18 +183,39 @@ Add to PATH via System Properties:
 2. Under User variables, edit PATH
 3. Add: `%APPDATA%\Python\Python3XX\Scripts`
 
-## Updating pyvm
+## Migrating from pyvm-updater
+
+Remove the old distribution before installing the new one in the same environment. Both distributions provide the `pyvm` command, so this order keeps the alias available after the switch.
+
+With pip, use the same Python and environment as your original install:
+
+```bash
+python -m pip uninstall pyvm-updater
+python -m pip install pyrehearse
+pyrehearse --version
+```
+
+With pipx:
+
+```bash
+pipx uninstall pyvm-updater
+pipx install pyrehearse
+```
+
+PyRehearse continues using the existing configuration, venv registry, history, and plugins. Scripts can still call `pyvm` after the new install.
+
+## Updating pyrehearse
 
 ### From PyPI
 
 ```bash
-pip install --upgrade pyvm-updater
+pip install --upgrade pyrehearse
 ```
 
 ### From GitHub
 
 ```bash
-cd pyvm-updater
+cd pyrehearse
 git pull
 pip install --upgrade .
 ```
@@ -202,7 +223,7 @@ pip install --upgrade .
 ## Uninstallation
 
 ```bash
-pip uninstall pyvm-updater
+pip uninstall pyrehearse
 ```
 
 ## Dependencies
@@ -225,10 +246,10 @@ This occurs on newer Linux systems. Solutions:
 
 ```bash
 # Use user install
-pip install --user pyvm-updater
+pip install --user pyrehearse
 
 # Or use pipx
-pipx install pyvm-updater
+pipx install pyrehearse
 ```
 
 ### "Command not found" Error
@@ -240,9 +261,9 @@ The installation directory is not in PATH. See PATH Configuration section above.
 Use `--user` flag or run with sudo:
 
 ```bash
-pip install --user pyvm-updater
+pip install --user pyrehearse
 # or
-sudo pip install pyvm-updater
+sudo pip install pyrehearse
 ```
 
 ### Import Errors
@@ -250,7 +271,7 @@ sudo pip install pyvm-updater
 Reinstall with dependencies:
 
 ```bash
-pip install --user --force-reinstall pyvm-updater
+pip install --user --force-reinstall pyrehearse
 ```
 
 ### Network/SSL Errors
@@ -263,20 +284,20 @@ pip install --upgrade pip certifi
 
 ## Anaconda/Miniconda Users
 
-pyvm works with Anaconda but installs Python to the system, not your Anaconda environment.
+pyrehearse works with Anaconda but installs Python to the system, not your Anaconda environment.
 
 ```bash
 # Install using pip (not conda)
-pip install --user pyvm-updater
+pip install --user pyrehearse
 ```
 
-After updating Python with pyvm:
+After updating Python with pyrehearse:
 
 ```bash
 # Your Anaconda Python (unchanged)
 python --version
 
-# System Python updated by pyvm
+# System Python updated by pyrehearse
 python3.12 --version
 ```
 
@@ -290,7 +311,7 @@ To use the updated Python:
 
 After successful installation:
 
-1. Run `pyvm check` to see your Python version status
-2. Run `pyvm list` to see available Python versions
-3. Run `pyvm tui` to explore the interactive interface
+1. Run `pyrehearse check` to see your Python version status
+2. Run `pyrehearse list` to see available Python versions
+3. Run `pyrehearse tui` to explore the interactive interface
 4. See [QUICKSTART.md](QUICKSTART.md) for usage examples

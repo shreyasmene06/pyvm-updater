@@ -12,7 +12,7 @@ The resolver changed three of the 20 pins: `llvmlite` from `0.43.0` to `0.44.0`,
 
 ## Reproduce
 
-Run from the `pyvm-updater` repository with `pyvm` available. The example uses an offline wheelhouse so that newer releases do not change the candidate. It downloads both CPython ABIs from PyPI, then runs selected upstream tests using the installed interpreters. The wheelhouse can take a few minutes to download.
+Run from the `pyrehearse` repository with `pyrehearse` available. The example uses an offline wheelhouse so that newer releases do not change the candidate. It downloads both CPython ABIs from PyPI, then runs selected upstream tests using the installed interpreters. The wheelhouse can take a few minutes to download.
 
 ```bash
 case_dir=$(mktemp -d)
@@ -25,7 +25,7 @@ git -C "$case_dir/pastas" -c user.name=Rehearsal -c user.email=rehearsal@example
   commit -m 'Add migration inputs for the historical case study'
 
 # Supply wheels for both runtimes. The second list is only for downloading wheels.
-# pyvm generates its candidate from requirements.in and the baseline lock.
+# pyrehearse generates its candidate from requirements.in and the baseline lock.
 sed -e 's/numba==0\.60\.0/numba==0.61.0/' \
     -e 's/llvmlite==0\.43\.0/llvmlite==0.44.0/' \
     -e 's/numpy==2\.0\.2/numpy==2.1.0/' \
@@ -35,7 +35,7 @@ python3.12 -m pip download --only-binary=:all: --no-deps \
 python3.13 -m pip download --only-binary=:all: --no-deps \
   -d "$case_dir/wheels" -r "$case_dir/target-wheels.txt"
 
-pyvm migrate --repo "$case_dir/pastas" --from 3.12 --to 3.13 \
+pyrehearse migrate --repo "$case_dir/pastas" --from 3.12 --to 3.13 \
   --requirements requirements.in --lock requirements.lock.txt \
   --wheelhouse "$case_dir/wheels" --rehearse --json \
   -- python -m pytest -q tests/test_rfuncs.py tests/test_timeseries_utils.py \

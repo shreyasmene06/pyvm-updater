@@ -30,7 +30,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          version=$(PYTHONPATH=src python -c 'from pyvm_updater import __version__; print(__version__)')
+          version=$(PYTHONPATH=src python -c 'from pyrehearse import __version__; print(__version__)')
           if [ "${RELEASE_TAG#v}" != "$version" ]; then
             printf 'Release tag %s does not match package version %s.\n' "$RELEASE_TAG" "$version" >&2
             exit 1

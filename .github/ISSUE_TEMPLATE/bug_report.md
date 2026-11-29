@@ -1,6 +1,6 @@
 ---
 name:  Bug Report
-about: Create a report to help us improve pyvm-updater
+about: Create a report to help us improve pyrehearse
 title: 'fix: '
 labels: ['bug']
 assignees: ''
@@ -12,7 +12,7 @@ A clear and concise description of what the bug is.
 ### Environment Details
 - **Operating System & Version:** 
 - **Python Version:** 
-- **pyvm Version:** 
+- **PyRehearse version:**
 
 ### Steps to Reproduce
 Steps to reproduce the behavior:

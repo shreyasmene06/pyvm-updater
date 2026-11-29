@@ -1,4 +1,4 @@
-"""Tests for pyvm venv duplicate command."""
+"""Tests for pyrehearse venv duplicate command."""
 
 import json
 from unittest.mock import patch

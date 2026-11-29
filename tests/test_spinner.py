@@ -14,7 +14,7 @@ def runner():
 
 
 class TestCheckSpinner:
-    """Tests for spinner on pyvm check."""
+    """Tests for spinner on pyrehearse check."""
 
     @patch("pyvm_updater.cli.check_python_version")
     def test_check_shows_version_report(self, mock_check, runner):
@@ -36,7 +36,7 @@ class TestCheckSpinner:
         mock_check.return_value = ("3.12.0", "3.14.0", True)
         result = runner.invoke(cli, ["check"])
         assert "new version" in result.output.lower() or "3.14.0" in result.output
-        assert "pyvm update" in result.output
+        assert "pyrehearse update" in result.output
 
     @patch("pyvm_updater.cli.check_python_version")
     def test_check_fetch_failure(self, mock_check, runner):
@@ -47,7 +47,7 @@ class TestCheckSpinner:
 
 
 class TestListSpinner:
-    """Tests for spinner on pyvm list."""
+    """Tests for spinner on pyrehearse list."""
 
     @patch("pyvm_updater.cli.get_active_python_releases")
     def test_list_no_fetching_text(self, mock_releases, runner):
@@ -70,7 +70,7 @@ class TestListSpinner:
 
 
 class TestUpdateSpinner:
-    """Tests for spinner on pyvm update."""
+    """Tests for spinner on pyrehearse update."""
 
     @patch("pyvm_updater.cli.check_python_version")
     def test_update_no_update_message(self, mock_check, runner):

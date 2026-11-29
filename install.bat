@@ -1,9 +1,9 @@
 @echo off
-REM Installation script for pyvm (Python Version Manager)
+REM Installation script for PyRehearse
 REM Works on Windows
 
 echo ==================================================
-echo   Installing Python Version Manager (pyvm)
+echo   Installing PyRehearse
 echo ==================================================
 echo.
 
@@ -38,7 +38,7 @@ if %errorlevel% neq 0 (
 )
 
 echo.
-echo Installing pyvm from current directory...
+echo Installing pyrehearse from current directory...
 echo.
 
 REM Install in editable mode
@@ -50,12 +50,12 @@ if %errorlevel% equ 0 (
     echo   Installation successful!
     echo ==================================================
     echo.
-    echo You can now use the 'pyvm' command:
-    echo   pyvm          - Check Python version
-    echo   pyvm check    - Check Python version
-    echo   pyvm update   - Update Python
-    echo   pyvm info     - Show system info
-    echo   pyvm --help   - Show help
+    echo You can now use the 'pyrehearse' command:
+    echo   pyrehearse          - Check Python version
+    echo   pyrehearse check    - Check Python version
+    echo   pyrehearse update   - Update Python
+    echo   pyrehearse info     - Show system info
+    echo   pyrehearse --help   - Show help
     echo.
     echo Note: You may need to restart your command prompt
     echo       for the changes to take effect.

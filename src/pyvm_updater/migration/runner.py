@@ -224,7 +224,7 @@ def migrate(request: MigrationRequest) -> Report:
             raise MigrationError("Git and uv must be installed and available on PATH.")
         git = (str(Path(git_path).absolute()),)
         uv = (str(Path(uv_path).absolute()),) + _UV_FLAGS
-        with tempfile.TemporaryDirectory(prefix="pyvm-migrate-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="pyrehearse-migrate-") as temporary:
             _migrate(request, report, Path(temporary), git, uv)
     except (MigrationError, OSError, UnicodeError, tarfile.TarError) as exc:
         if report.exit_code != 1:

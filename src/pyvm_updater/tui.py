@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Python Version Manager - TUI Interface
+PyRehearse - TUI Interface
 A clean terminal user interface for managing Python versions
 """
 
@@ -627,7 +627,7 @@ class MainScreen(Screen):
                     return update_python_windows(version, add_to_path=True)
                 else:
                     print("💻 System environment detected.")
-                    print("On Linux/macOS, pyvm does not modify system defaults.")
+                    print("On Linux/macOS, pyrehearse does not modify system defaults.")
                     print("Please use 'update-alternatives' or modify your PATH.")
                     return False
 
@@ -1056,11 +1056,11 @@ class HelpScreen(Screen):
   Q         Quit
 
 [bold]CLI Commands[/bold]
-  pyvm list      List versions
-  pyvm install   Install version
-  pyvm update    Update to latest
-  pyvm rollback  Rollback last action
-  pyvm check     Check for updates
+  pyrehearse list       List versions
+  pyrehearse install    Install version
+  pyrehearse update     Update to latest
+  pyrehearse rollback   Rollback last action
+  pyrehearse check      Check for updates
 """
             yield Static(help_text)
             yield Button("Close [Enter]", id="close-btn")
@@ -1075,8 +1075,8 @@ class HelpScreen(Screen):
 class PyvmTUI(App):
     """Main TUI Application"""
 
-    TITLE = "Python Version Manager"
-    SUB_TITLE = "pyvm"
+    TITLE = "PyRehearse"
+    SUB_TITLE = "Python versions"
 
     CSS = """
     Screen {

@@ -7,21 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.3.0]
 
+The project is now **PyRehearse**. Install the new PyPI distribution with `pip install pyrehearse`. The new install also provides `pyvm` as a compatibility alias and uses the same user paths and plugin imports.
+
 ### Added
 
-- `pyvm migrate` compares a project's tests on two CPython versions with the same dependency pins. It can resolve and test a candidate lockfile after a target dependency failure and produce a JSON report for CI.
+- `pyrehearse migrate` compares a project's tests on two CPython versions with the same dependency pins. It can resolve and test a candidate lockfile after a target dependency failure and produce a JSON report for CI.
 - The migration guide includes a reproducible Pastas case study. Three pin changes let the same 25 upstream tests pass on Python 3.13 after the original lock blocked installation.
-- JSON output for `check`, `list`, `info`, and `venv list`, plus `pyvm doctor` and `pyvm venv path`, `rename`, and `duplicate`.
+- JSON output for `check`, `list`, `info`, and `venv list`, plus `pyrehearse doctor` and `pyrehearse venv path`, `rename`, and `duplicate`.
 
 ### Changed
 
-- pyvm follows the XDG directory layout on Linux and macOS and migrates data from legacy paths.
+- PyRehearse follows the XDG directory layout on Linux and macOS and migrates data from legacy paths.
 - The CLI shows progress for network operations and colorizes release status in the version list.
 
 ### Fixed
 
 - The command-line version and distribution metadata now share one version value. The publishing workflow checks it against the GitHub tag before building.
-- `pyvm --version` displays the version without initializing settings or migrating legacy files.
+- `pyrehearse --version` displays the version without initializing settings or migrating legacy files.
 
 ## [2.2.0] - 2026-01-15
 

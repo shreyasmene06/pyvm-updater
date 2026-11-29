@@ -1,25 +1,25 @@
 # Quick Start Guide
 
-Get started with pyvm in minutes.
+Get started with pyrehearse in minutes.
 
 ## Installation
 
 ### Linux/macOS
 
 ```bash
-pip install --user pyvm-updater
+pip install --user pyrehearse
 ```
 
 ### Windows
 
 ```bash
-pip install pyvm-updater
+pip install pyrehearse
 ```
 
 ### Verify Installation
 
 ```bash
-pyvm --version
+pyrehearse --version
 ```
 
 If the command is not found, add `~/.local/bin` to your PATH:
@@ -33,7 +33,7 @@ export PATH="$HOME/.local/bin:$PATH"
 ### Check Your Python Version
 
 ```bash
-pyvm check
+pyrehearse check
 ```
 
 Output:
@@ -48,13 +48,13 @@ Latest version: 3.14.0
 ========================================
 A new version (3.14.0) is available!
 
-Tip: Run 'pyvm update' to upgrade Python
+Tip: Run 'pyrehearse update' to upgrade Python
 ```
 
 ### List Available Versions
 
 ```bash
-pyvm list
+pyrehearse list
 ```
 
 Output:
@@ -71,19 +71,19 @@ SERIES     LATEST       STATUS          SUPPORT UNTIL
 ### Update to Latest Python
 
 ```bash
-pyvm update
+pyrehearse update
 ```
 
 ### Install a Specific Version
 
 ```bash
-pyvm install 3.12.8
+pyrehearse install 3.12.8
 ```
 
 ### Launch Interactive TUI
 
 ```bash
-pyvm tui
+pyrehearse tui
 ```
 
 ## TUI Navigation
@@ -102,32 +102,32 @@ pyvm tui
 ### Create Environment
 
 ```bash
-pyvm venv create myproject
+pyrehearse venv create myproject
 ```
 
 ### Create with Specific Python
 
 ```bash
-pyvm venv create myproject --python 3.12
+pyrehearse venv create myproject --python 3.12
 ```
 
 ### List Environments
 
 ```bash
-pyvm venv list
+pyrehearse venv list
 ```
 
 ### Activate Environment
 
 ```bash
-pyvm venv activate myproject
+pyrehearse venv activate myproject
 # Follow the printed instructions to activate
 ```
 
 ### Remove Environment
 
 ```bash
-pyvm venv remove myproject
+pyrehearse venv remove myproject
 ```
 
 ## Using Installed Python Versions
@@ -163,28 +163,28 @@ myproject\Scripts\activate
 
 | Command | Description |
 |---------|-------------|
-| `pyvm check` | Check version status |
-| `pyvm list` | List available versions |
-| `pyvm install 3.12.8` | Install specific version |
-| `pyvm update` | Update to latest |
-| `pyvm update --auto` | Update without confirmation |
-| `pyvm tui` | Launch interactive interface |
-| `pyvm info` | Show system information |
-| `pyvm rollback` | Undo last installation |
-| `pyvm config` | View configuration |
+| `pyrehearse check` | Check version status |
+| `pyrehearse list` | List available versions |
+| `pyrehearse install 3.12.8` | Install specific version |
+| `pyrehearse update` | Update to latest |
+| `pyrehearse update --auto` | Update without confirmation |
+| `pyrehearse tui` | Launch interactive interface |
+| `pyrehearse info` | Show system information |
+| `pyrehearse rollback` | Undo last installation |
+| `pyrehearse config` | View configuration |
 
 ## Configuration
 
 View current configuration:
 
 ```bash
-pyvm config
+pyrehearse config
 ```
 
 Create default configuration file:
 
 ```bash
-pyvm config --init
+pyrehearse config --init
 ```
 
 Configuration location: `~/.config/pyvm/config.toml`
@@ -206,7 +206,7 @@ source ~/.bashrc
 Use user installation:
 
 ```bash
-pip install --user pyvm-updater
+pip install --user pyrehearse
 ```
 
 ### Missing Dependencies
@@ -214,12 +214,12 @@ pip install --user pyvm-updater
 Reinstall:
 
 ```bash
-pip install --user --force-reinstall pyvm-updater
+pip install --user --force-reinstall pyrehearse
 ```
 
 ## Next Steps
 
-- Explore `pyvm --help` for all available commands
-- Try `pyvm tui` for an interactive experience
+- Explore `pyrehearse --help` for all available commands
+- Try `pyrehearse tui` for an interactive experience
 - See [INSTALL.md](INSTALL.md) for detailed installation options
 - Check [QUICK_REFERENCE.md](QUICK_REFERENCE.md) for command reference
