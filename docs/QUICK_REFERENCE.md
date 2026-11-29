@@ -1,6 +1,6 @@
 # Quick Reference
 
-Command reference for pyvm version 2.2.0.
+Command reference for pyvm.
 
 ## CLI Commands
 
@@ -44,6 +44,14 @@ pyvm update --version 3.12.0
 # Update without confirmation
 pyvm update --auto
 ```
+
+### Rehearse a Python Upgrade
+
+```bash
+pyvm migrate --from 3.12 --to 3.13 --lock requirements.lock.txt -- python -m pytest -q
+```
+
+See the [migration guide](MIGRATION.md) for supported lockfiles, candidate dependency changes, and JSON reports.
 
 ### Remove Python
 

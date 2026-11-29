@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0]
+
+### Added
+
+- `pyvm migrate` compares a project's tests on two CPython versions with the same dependency pins. It can resolve and test a candidate lockfile after a target dependency failure and produce a JSON report for CI.
+- The migration guide includes a reproducible Pastas case study. Three pin changes let the same 25 upstream tests pass on Python 3.13 after the original lock blocked installation.
+- JSON output for `check`, `list`, `info`, and `venv list`, plus `pyvm doctor` and `pyvm venv path`, `rename`, and `duplicate`.
+
+### Changed
+
+- pyvm follows the XDG directory layout on Linux and macOS and migrates data from legacy paths.
+- The CLI shows progress for network operations and colorizes release status in the version list.
+
+### Fixed
+
+- The command-line version and distribution metadata now share one version value. The publishing workflow checks it against the GitHub tag before building.
+- `pyvm --version` displays the version without initializing settings or migrating legacy files.
+
 ## [2.2.0] - 2026-01-15
 
 ### Added

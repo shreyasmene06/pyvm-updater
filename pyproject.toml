@@ -3,12 +3,12 @@
 # ============================================
 
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyvm-updater"
-version = "2.2.1"
+dynamic = ["version"]
 description = "Cross-platform Python version checker and installer (does NOT modify system defaults)"
 readme = "README.md"
 license = "MIT"
@@ -44,6 +44,9 @@ where = ["src"]
 
 [tool.setuptools.package-dir]
 "" = "src"
+
+[tool.setuptools.dynamic]
+version = { attr = "pyvm_updater.__version__" }
 
 [project.urls]
 Homepage = "https://github.com/shreyasmene06/pyvm-updater"

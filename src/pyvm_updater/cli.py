@@ -50,7 +50,11 @@ log = get_logger("cli")
 @click.option("--quiet", "-q", is_flag=True, help="Suppress non-essential output")
 def cli(ctx: click.Context, version: bool, verbose: bool, quiet: bool) -> None:
     """Python Version Manager - Check and install Python (does NOT modify system defaults)"""
-    if ctx.invoked_subcommand == "migrate" and not version:
+    if version:
+        click.echo(f"Python Version Manager v{__version__}")
+        ctx.exit()
+
+    if ctx.invoked_subcommand == "migrate":
         # A rehearsal only uses temporary storage and has no pyvm preferences.
         return
 
@@ -65,10 +69,6 @@ def cli(ctx: click.Context, version: bool, verbose: bool, quiet: bool) -> None:
     ctx.ensure_object(dict)
     ctx.obj["config"] = get_config()
     ctx.obj["verbose"] = verbose
-
-    if version:
-        click.echo(f"Python Version Manager v{__version__}")
-        ctx.exit()
 
     if ctx.invoked_subcommand is None:
         ctx.invoke(check)

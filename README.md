@@ -6,15 +6,15 @@ A cross-platform CLI tool with an interactive TUI to check and install Python ve
 
 pyvm provides a safe and convenient way to manage multiple Python versions on your system. It installs new versions alongside your existing Python without modifying system defaults, ensuring your system tools remain functional.
 
-**Documentation**: [Installation Guide](docs/INSTALL.md) | [Quick Start](docs/QUICKSTART.md) | [Quick Reference](docs/QUICK_REFERENCE.md)
+**Documentation**: [Installation Guide](https://github.com/shreyasmene06/pyvm-updater/blob/main/docs/INSTALL.md) | [Quick Start](https://github.com/shreyasmene06/pyvm-updater/blob/main/docs/QUICKSTART.md) | [Quick Reference](https://github.com/shreyasmene06/pyvm-updater/blob/main/docs/QUICK_REFERENCE.md)
 
 ## Rehearse a Python upgrade
 
 `pyvm migrate` tests the same commit on two Python versions and can verify a candidate lockfile if the original pins fail. In this Pastas run, Python 3.13 was missing a compatible wheel. Changing three pins let the same 25 upstream tests pass.
 
-![29-second Pastas demo showing 25 tests passing on Python 3.12, a wheel blocking Python 3.13, and the same tests passing after three dependency pins change.](docs/examples/pastas/rehearsal.gif)
+![29-second Pastas demo showing 25 tests passing on Python 3.12, a wheel blocking Python 3.13, and the same tests passing after three dependency pins change.](https://raw.githubusercontent.com/shreyasmene06/pyvm-updater/6e8c1440bd9fa1e116498c2f8b0df260f52972d5/docs/examples/pastas/rehearsal.gif)
 
-[Reproduce the Pastas run](docs/examples/pastas/README.md) · [Use `pyvm migrate` on your project](docs/MIGRATION.md)
+[Reproduce the Pastas run](https://github.com/shreyasmene06/pyvm-updater/blob/main/docs/examples/pastas/README.md) · [Use `pyvm migrate` on your project](https://github.com/shreyasmene06/pyvm-updater/blob/main/docs/MIGRATION.md)
 
 ## Features
 
@@ -36,7 +36,7 @@ pyvm provides a safe and convenient way to manage multiple Python versions on yo
 - Interactive progress spinners for network operations
 - Cross-platform support for Windows, Linux, and macOS
 - Virtual environment management
-- Python upgrade rehearsals with locked dependencies and your project's tests ([guide](docs/MIGRATION.md), [Pastas case study](docs/examples/pastas/README.md))
+- Python upgrade rehearsals with locked dependencies and your project's tests ([guide](https://github.com/shreyasmene06/pyvm-updater/blob/main/docs/MIGRATION.md), [Pastas case study](https://github.com/shreyasmene06/pyvm-updater/blob/main/docs/examples/pastas/README.md))
 - Configuration system for user preferences
 
 ### Safety
@@ -408,11 +408,11 @@ mypy src/pyvm_updater
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/shreyasmene06/pyvm-updater/blob/main/CONTRIBUTING.md) for guidelines.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License. See [LICENSE](https://github.com/shreyasmene06/pyvm-updater/blob/main/LICENSE) for details.
 
 ## Author
 
