@@ -575,10 +575,8 @@ class MainScreen(Screen):
         from textual.app import SuspendNotSupported
 
         from .installers import update_python_windows
-        from .utils import get_os_info
         from .version import get_installed_python_versions
 
-        os_name, _ = get_os_info()
         success = False
 
         def do_switch():
@@ -613,7 +611,7 @@ class MainScreen(Screen):
                     print(f"❌ Error upgrading venv: {e}")
                     return False
             else:
-                if os_name == "windows":
+                if sys.platform == "win32":
                     print("💻 System environment detected.")
                     print(f"Setting system default to Python {version}...")
                     try:
