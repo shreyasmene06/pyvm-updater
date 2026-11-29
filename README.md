@@ -8,6 +8,14 @@ pyvm provides a safe and convenient way to manage multiple Python versions on yo
 
 **Documentation**: [Installation Guide](docs/INSTALL.md) | [Quick Start](docs/QUICKSTART.md) | [Quick Reference](docs/QUICK_REFERENCE.md)
 
+## Rehearse a Python upgrade
+
+`pyvm migrate` tests the same commit on two Python versions and can verify a candidate lockfile if the original pins fail. In this Pastas run, Python 3.13 was missing a compatible wheel. Changing three pins let the same 25 upstream tests pass.
+
+![29-second Pastas demo showing 25 tests passing on Python 3.12, a wheel blocking Python 3.13, and the same tests passing after three dependency pins change.](docs/examples/pastas/rehearsal.gif)
+
+[Reproduce the Pastas run](docs/examples/pastas/README.md) · [Use `pyvm migrate` on your project](docs/MIGRATION.md)
+
 ## Features
 
 ### Interactive TUI
@@ -28,6 +36,7 @@ pyvm provides a safe and convenient way to manage multiple Python versions on yo
 - Interactive progress spinners for network operations
 - Cross-platform support for Windows, Linux, and macOS
 - Virtual environment management
+- Python upgrade rehearsals with locked dependencies and your project's tests ([guide](docs/MIGRATION.md), [Pastas case study](docs/examples/pastas/README.md))
 - Configuration system for user preferences
 
 ### Safety
@@ -160,6 +169,7 @@ Keyboard Shortcuts:
 | `pyvm update --version 3.12.0` | Update to specific version |
 | `pyvm remove <version>` | Remove an installed version |
 | `pyvm rollback` | Undo last installation |
+| `pyvm migrate --from 3.12 --to 3.13 --lock requirements.lock.txt -- python -m pytest` | Compare the same project and dependency pins on two Python versions |
 | `pyvm venv create <name>` | Create virtual environment |
 | `pyvm venv list` | List virtual environments |
 | `pyvm config` | View configuration |
@@ -270,7 +280,7 @@ pyvm config --path    # Show config file location
 - **Config / Data / Cache:** `%LOCALAPPDATA%\pyvm\`
 
 ### Automatic Migration for Existing Users
-If you are upgrading from an older version of `pyvm` that used legacy paths (e.g., `~/.pyvm`, `~/.pyvm_history.json`), the tool will **automatically migrate** your files and virtual environments to the new locations the next time you run any `pyvm` command.
+If you are upgrading from an older version of `pyvm` that used legacy paths (e.g., `~/.pyvm`, `~/.pyvm_history.json`), commands such as `pyvm list` will **automatically move** your files and virtual environments to the new locations.
 
 * **Logs:** If you run into issues, check your terminal output. Failed partial migrations will be retried automatically on subsequent runs until successful.
 

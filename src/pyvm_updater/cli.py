@@ -29,6 +29,7 @@ from .installers import (
     update_python_windows,
 )
 from .logging_config import get_logger, setup_logging
+from .migration.command import migrate_command
 from .paths import ensure_directories, migrate_legacy_paths
 from .utils import get_os_info, is_admin, validate_version_string
 from .version import (
@@ -49,6 +50,10 @@ log = get_logger("cli")
 @click.option("--quiet", "-q", is_flag=True, help="Suppress non-essential output")
 def cli(ctx: click.Context, version: bool, verbose: bool, quiet: bool) -> None:
     """Python Version Manager - Check and install Python (does NOT modify system defaults)"""
+    if ctx.invoked_subcommand == "migrate" and not version:
+        # A rehearsal only uses temporary storage and has no pyvm preferences.
+        return
+
     # Initialize logging
     setup_logging(verbose=verbose, quiet=quiet)
 
@@ -67,6 +72,9 @@ def cli(ctx: click.Context, version: bool, verbose: bool, quiet: bool) -> None:
 
     if ctx.invoked_subcommand is None:
         ctx.invoke(check)
+
+
+cli.add_command(migrate_command)
 
 
 @cli.command()
