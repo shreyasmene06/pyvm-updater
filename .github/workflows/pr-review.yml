@@ -122,7 +122,7 @@ jobs:
         run: pip install bandit[toml]
       
       - name: Run Bandit security scan
-        run: bandit -r . -x ./.venv,./dist,./.git,./pyvm_updater.egg-info --severity-level medium
+        run: bandit -r . -x ./.venv,./dist,./.git,./src/pyrehearse.egg-info --severity-level medium
 
   # ============================================
   # Dependency Vulnerability Check
@@ -156,7 +156,8 @@ jobs:
   # ============================================
   test:
     name: Tests (pytest)
-    runs-on: ubuntu-latest
+    # setup-python has no Python 3.9 build for Ubuntu 26.04.
+    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -182,7 +183,7 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/src
         run: |
           python -c "import sys; print('Python path:', sys.path)"
-          python -c "import pyvm_updater; print('Version:', pyvm_updater.__version__)"
+          python -c "import pyrehearse; print('Version:', pyrehearse.__version__)"
           pytest tests/ -v --tb=short
 
   # ============================================

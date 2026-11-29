@@ -3,13 +3,13 @@
 # ============================================
 
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pyvm-updater"
-version = "2.2.1"
-description = "Cross-platform Python version checker and installer (does NOT modify system defaults)"
+name = "pyrehearse"
+dynamic = ["version"]
+description = "Rehearse Python upgrades and manage Python versions"
 readme = "README.md"
 license = "MIT"
 authors = [
@@ -45,16 +45,19 @@ where = ["src"]
 [tool.setuptools.package-dir]
 "" = "src"
 
+[tool.setuptools.dynamic]
+version = { attr = "pyrehearse.__version__" }
+
 [project.urls]
-Homepage = "https://github.com/shreyasmene06/pyvm-updater"
-Repository = "https://github.com/shreyasmene06/pyvm-updater"
-Documentation = "https://github.com/shreyasmene06/pyvm-updater/tree/main/docs"
-Issues = "https://github.com/shreyasmene06/pyvm-updater/issues"
-License = "https://github.com/shreyasmene06/pyvm-updater/blob/main/LICENSE"
-Installation_Guide = "https://github.com/shreyasmene06/pyvm-updater/blob/main/docs/INSTALL.md"
-Quick_Start = "https://github.com/shreyasmene06/pyvm-updater/blob/main/docs/QUICKSTART.md"
-Quick_Reference = "https://github.com/shreyasmene06/pyvm-updater/blob/main/docs/QUICK_REFERENCE.md"
-Changelog = "https://github.com/shreyasmene06/pyvm-updater/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/shreyasmene06/pyrehearse"
+Repository = "https://github.com/shreyasmene06/pyrehearse"
+Documentation = "https://github.com/shreyasmene06/pyrehearse/tree/main/docs"
+Issues = "https://github.com/shreyasmene06/pyrehearse/issues"
+License = "https://github.com/shreyasmene06/pyrehearse/blob/main/LICENSE"
+Installation_Guide = "https://github.com/shreyasmene06/pyrehearse/blob/main/docs/INSTALL.md"
+Quick_Start = "https://github.com/shreyasmene06/pyrehearse/blob/main/docs/QUICKSTART.md"
+Quick_Reference = "https://github.com/shreyasmene06/pyrehearse/blob/main/docs/QUICK_REFERENCE.md"
+Changelog = "https://github.com/shreyasmene06/pyrehearse/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [
@@ -68,6 +71,7 @@ dev = [
 ]
 
 [project.scripts]
+pyrehearse = "pyvm_updater.cli:main"
 pyvm = "pyvm_updater.cli:main"
 
 [tool.black]

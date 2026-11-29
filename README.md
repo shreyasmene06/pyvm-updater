@@ -1,12 +1,20 @@
-# Python Version Manager (pyvm)
+# PyRehearse
 
-A cross-platform CLI tool with an interactive TUI to check and install Python versions side-by-side with your existing installation.
+**Test your Python upgrade before you ship it.** PyRehearse compares project tests across Python versions and verifies proposed dependency fixes. It also manages side-by-side Python installs and virtual environments.
 
 ## Overview
 
-pyvm provides a safe and convenient way to manage multiple Python versions on your system. It installs new versions alongside your existing Python without modifying system defaults, ensuring your system tools remain functional.
+Formerly published as `pyvm-updater`. Use `pyrehearse` for new commands. The `pyvm` alias, existing configuration and data paths, and plugin imports remain supported.
 
-**Documentation**: [Installation Guide](docs/INSTALL.md) | [Quick Start](docs/QUICKSTART.md) | [Quick Reference](docs/QUICK_REFERENCE.md)
+**Documentation**: [Installation Guide](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/INSTALL.md) | [Quick Start](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/QUICKSTART.md) | [Quick Reference](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/QUICK_REFERENCE.md)
+
+## Rehearse a Python upgrade
+
+`pyrehearse migrate` tests the same commit on two Python versions and can verify a candidate lockfile if the original pins fail. In this Pastas run, Python 3.13 was missing a compatible wheel. Changing three pins let the same 25 upstream tests pass.
+
+![29-second Pastas demo showing 25 tests passing on Python 3.12, a wheel blocking Python 3.13, and the same tests passing after three dependency pins change.](https://raw.githubusercontent.com/shreyasmene06/pyrehearse/main/docs/examples/pastas/rehearsal.gif)
+
+[Reproduce the Pastas run](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/examples/pastas/README.md) · [Use `pyrehearse migrate` on your project](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/MIGRATION.md)
 
 ## Features
 
@@ -28,6 +36,7 @@ pyvm provides a safe and convenient way to manage multiple Python versions on yo
 - Interactive progress spinners for network operations
 - Cross-platform support for Windows, Linux, and macOS
 - Virtual environment management
+- Python upgrade rehearsals with locked dependencies and your project's tests ([guide](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/MIGRATION.md), [Pastas case study](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/examples/pastas/README.md))
 - Configuration system for user preferences
 
 ### Safety
@@ -41,33 +50,35 @@ pyvm provides a safe and convenient way to manage multiple Python versions on yo
 
 ## Plugin System
 
-pyvm supports custom installation backends through a plugin system. You can add your own installers by placing Python files in `~/.config/pyvm/plugins/`.
+pyrehearse supports custom installation backends through a plugin system. You can add your own installers by placing Python files in `~/.config/pyvm/plugins/`.
 
 ### Security Note
 
 > [!WARNING]
-> **Custom plugins are executed as arbitrary Python code.** Only install plugins from trusted sources. pyvm will load and execute any `.py` file found in the plugins directory during startup.
+> **Custom plugins are executed as arbitrary Python code.** Only install plugins from trusted sources. pyrehearse will load and execute any `.py` file found in the plugins directory during startup.
 
 ## Installation
+
+Already installed `pyvm-updater`? Follow the [upgrade guide](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/INSTALL.md#migrating-from-pyvm-updater) before installing the new distribution.
 
 ### From PyPI (Recommended)
 
 ```bash
-pip install --user pyvm-updater
+pip install --user pyrehearse
 ```
 
 ### From GitHub
 
 ```bash
-git clone https://github.com/shreyasmene06/pyvm-updater.git
-cd pyvm-updater
+git clone https://github.com/shreyasmene06/pyrehearse.git
+cd pyrehearse
 pip install --user .
 ```
 
 ### Using pipx
 
 ```bash
-pipx install pyvm-updater
+pipx install pyrehearse
 ```
 
 **Note**: On newer Linux systems (Ubuntu 23.04+, Debian 12+), use the `--user` flag or pipx to avoid "externally-managed-environment" errors.
@@ -75,27 +86,27 @@ pipx install pyvm-updater
 ### Verify Installation
 
 ```bash
-pyvm --version
-pyvm check
+pyrehearse --version
+pyrehearse check
 ```
 
 ## Quick Start
 
 ```bash
 # Check your Python version
-pyvm check
+pyrehearse check
 
 # Update to latest Python
-pyvm update
+pyrehearse update
 
 # Launch interactive TUI
-pyvm tui
+pyrehearse tui
 
 # List available versions
-pyvm list
+pyrehearse list
 
 # Install a specific version
-pyvm install 3.12.8
+pyrehearse install 3.12.8
 ```
 
 ## Usage
@@ -109,7 +120,7 @@ Enable tab completion for your shell:
 Add this to `~/.bashrc`:
 
 ```bash
-eval "$(_PYVM_COMPLETE=bash_source pyvm)"
+eval "$(_PYREHEARSE_COMPLETE=bash_source pyrehearse)"
 ```
 
 #### Zsh
@@ -117,7 +128,7 @@ eval "$(_PYVM_COMPLETE=bash_source pyvm)"
 Add this to `~/.zshrc`:
 
 ```bash
-eval "$(_PYVM_COMPLETE=zsh_source pyvm)"
+eval "$(_PYREHEARSE_COMPLETE=zsh_source pyrehearse)"
 ```
 
 #### Fish
@@ -125,13 +136,13 @@ eval "$(_PYVM_COMPLETE=zsh_source pyvm)"
 Add this to `~/.config/fish/config.fish`:
 
 ```fish
-_PYVM_COMPLETE=fish_source pyvm | source
+_PYREHEARSE_COMPLETE=fish_source pyrehearse | source
 ```
 
 ### Interactive TUI Mode
 
 ```bash
-pyvm tui
+pyrehearse tui
 ```
 
 Keyboard Shortcuts:
@@ -152,36 +163,37 @@ Keyboard Shortcuts:
 
 | Command | Description |
 |---------|-------------|
-| `pyvm check` | Check Python version against latest |
-| `pyvm list` | List available Python versions |
-| `pyvm list --all` | Show all versions including patches |
-| `pyvm install <version>` | Install specific Python version |
-| `pyvm update` | Update to latest Python version |
-| `pyvm update --version 3.12.0` | Update to specific version |
-| `pyvm remove <version>` | Remove an installed version |
-| `pyvm rollback` | Undo last installation |
-| `pyvm venv create <name>` | Create virtual environment |
-| `pyvm venv list` | List virtual environments |
-| `pyvm config` | View configuration |
-| `pyvm info` | Show system information |
+| `pyrehearse check` | Check Python version against latest |
+| `pyrehearse list` | List available Python versions |
+| `pyrehearse list --all` | Show all versions including patches |
+| `pyrehearse install <version>` | Install specific Python version |
+| `pyrehearse update` | Update to latest Python version |
+| `pyrehearse update --version 3.12.0` | Update to specific version |
+| `pyrehearse remove <version>` | Remove an installed version |
+| `pyrehearse rollback` | Undo last installation |
+| `pyrehearse migrate --from 3.12 --to 3.13 --lock requirements.lock.txt -- python -m pytest` | Compare the same project and dependency pins on two Python versions |
+| `pyrehearse venv create <name>` | Create virtual environment |
+| `pyrehearse venv list` | List virtual environments |
+| `pyrehearse config` | View configuration |
+| `pyrehearse info` | Show system information |
 
 ### Virtual Environment Management
 
 ```bash
 # Create a new virtual environment
-pyvm venv create myproject
+pyrehearse venv create myproject
 
 # Create with specific Python version
-pyvm venv create myproject --python 3.12
+pyrehearse venv create myproject --python 3.12
 
 # List all managed environments
-pyvm venv list
+pyrehearse venv list
 
 # Show activation command
-pyvm venv activate myproject
+pyrehearse venv activate myproject
 
 # Remove an environment
-pyvm venv remove myproject
+pyrehearse venv remove myproject
 ```
 
 ### Using Installed Python Versions
@@ -211,7 +223,7 @@ py --list
 
 ## How It Works
 
-pyvm uses an intelligent fallback chain for installation:
+pyrehearse uses an intelligent fallback chain for installation:
 
 #### Linux
 
@@ -252,14 +264,14 @@ theme = "dark"
 Manage configuration:
 
 ```bash
-pyvm config           # View current settings
-pyvm config --init    # Create default config
-pyvm config --path    # Show config file location
+pyrehearse config           # View current settings
+pyrehearse config --init    # Create default config
+pyrehearse config --path    # Show config file location
 ```
 
 ## Data Locations (XDG Compliance)
 
-`pyvm` stores configuration, data, and cache files following the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) on Linux/macOS, and standard `LocalAppData` locations on Windows.
+`pyrehearse` stores configuration, data, and cache files following the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) on Linux/macOS, and standard `LocalAppData` locations on Windows.
 
 **Linux / macOS:**
 - **Config:** `~/.config/pyvm/` (`$XDG_CONFIG_HOME`)
@@ -270,7 +282,7 @@ pyvm config --path    # Show config file location
 - **Config / Data / Cache:** `%LOCALAPPDATA%\pyvm\`
 
 ### Automatic Migration for Existing Users
-If you are upgrading from an older version of `pyvm` that used legacy paths (e.g., `~/.pyvm`, `~/.pyvm_history.json`), the tool will **automatically migrate** your files and virtual environments to the new locations the next time you run any `pyvm` command.
+If you are upgrading from an older installation that used legacy paths (e.g., `~/.pyvm`, `~/.pyvm_history.json`), commands such as `pyrehearse list` will **automatically move** your files and virtual environments to the new locations.
 
 * **Logs:** If you run into issues, check your terminal output. Failed partial migrations will be retried automatically on subsequent runs until successful.
 
@@ -298,17 +310,17 @@ Use one of these solutions:
 
 ```bash
 # Option 1: User install
-pip install --user pyvm-updater
+pip install --user pyrehearse
 
 # Option 2: Use pipx
-pipx install pyvm-updater
+pipx install pyrehearse
 
 # Option 3: Use virtual environment
 python3 -m venv venv && source venv/bin/activate
-pip install pyvm-updater
+pip install pyrehearse
 ```
 
-### "pyvm: command not found"
+### "pyrehearse: command not found"
 
 Add the installation directory to your PATH:
 
@@ -334,16 +346,16 @@ py -3.12 --version      # Windows
 - **Cause:** The script lacks execute permissions or is trying to write to a protected folder.
 - **Fix:**
   - Run the command with `sudo` (Linux/Mac) or as Administrator (Windows).
-  - Ensure the script is executable: `chmod +x pyvm-updater`.
+  - Ensure the script is executable: `chmod +x pyrehearse`.
 
 ### Firewall/Antivirus Blocking
 
 - **Cause:** Security software might flag the updater as suspicious because it modifies system files.
-- **Fix:** Whitelist `pyvm-updater` in your antivirus settings or temporarily disable the firewall during the update process.
+- **Fix:** Whitelist `pyrehearse` in your antivirus settings or temporarily disable the firewall during the update process.
 
 ## 🆚 Comparison with other tools
 
-| Feature | pyvm | pyenv | asdf |
+| Feature | pyrehearse | pyenv | asdf |
 |---------|------|-------|------|
 | **Scope** | Python only | Python only | Multi-language |
 | **Complexity** | Low (Single script) | High (Shims, builds) | High (Plugins) |
@@ -352,7 +364,7 @@ py -3.12 --version      # Windows
 
 ## 📖 API Documentation
 
-Developers can use `pyvm-updater` as a Python library to manage installations programmatically.
+Developers can use `pyrehearse` as a Python library to manage installations programmatically.
 
 ### Installation Functions
 
@@ -375,8 +387,8 @@ success = installers.update_python_macos("3.12.1")
 
 ```bash
 # Clone and install in development mode
-git clone https://github.com/shreyasmene06/pyvm-updater.git
-cd pyvm-updater
+git clone https://github.com/shreyasmene06/pyrehearse.git
+cd pyrehearse
 pip install -e ".[dev]"
 
 # Run tests
@@ -398,11 +410,11 @@ mypy src/pyvm_updater
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/shreyasmene06/pyrehearse/blob/main/CONTRIBUTING.md) for guidelines.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License. See [LICENSE](https://github.com/shreyasmene06/pyrehearse/blob/main/LICENSE) for details.
 
 ## Author
 

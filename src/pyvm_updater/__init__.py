@@ -1,5 +1,6 @@
 # pyvm_updater package
-"""Python Version Manager - A cross-platform CLI tool to check and install Python versions."""
+"""PyRehearse implementation and compatibility imports for existing plugins."""
 
-__version__ = "2.2.0"
+from pyrehearse import __version__ as __version__
+
 __author__ = "Shreyas Mene"

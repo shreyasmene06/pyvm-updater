@@ -145,7 +145,7 @@ def create_venv(
         if not python_exe:
             return (
                 False,
-                f"Python {python_version} not found. Install it first with: pyvm install {python_version}.0",
+                f"Python {python_version} not found. Install it first with: pyrehearse install {python_version}.0",
             )
     else:
         python_exe = sys.executable

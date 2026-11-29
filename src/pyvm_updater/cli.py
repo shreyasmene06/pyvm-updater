@@ -29,6 +29,7 @@ from .installers import (
     update_python_windows,
 )
 from .logging_config import get_logger, setup_logging
+from .migration.command import migrate_command
 from .paths import ensure_directories, migrate_legacy_paths
 from .utils import get_os_info, is_admin, validate_version_string
 from .version import (
@@ -48,7 +49,15 @@ log = get_logger("cli")
 @click.option("--verbose", "-V", is_flag=True, help="Enable verbose output")
 @click.option("--quiet", "-q", is_flag=True, help="Suppress non-essential output")
 def cli(ctx: click.Context, version: bool, verbose: bool, quiet: bool) -> None:
-    """Python Version Manager - Check and install Python (does NOT modify system defaults)"""
+    """Test Python upgrades and manage Python runtimes."""
+    if version:
+        click.echo(f"PyRehearse v{__version__}")
+        ctx.exit()
+
+    if ctx.invoked_subcommand == "migrate":
+        # A rehearsal only uses temporary storage and has no pyrehearse preferences.
+        return
+
     # Initialize logging
     setup_logging(verbose=verbose, quiet=quiet)
 
@@ -61,12 +70,11 @@ def cli(ctx: click.Context, version: bool, verbose: bool, quiet: bool) -> None:
     ctx.obj["config"] = get_config()
     ctx.obj["verbose"] = verbose
 
-    if version:
-        click.echo(f"Python Version Manager v{__version__}")
-        ctx.exit()
-
     if ctx.invoked_subcommand is None:
         ctx.invoke(check)
+
+
+cli.add_command(migrate_command)
 
 
 @cli.command()
@@ -163,7 +171,7 @@ def check(output_json: bool) -> None:
             click.echo(f"🚨 A new version ({_latest_ver}) is available!")
 
         if needs_update:
-            click.echo("\n💡 Tip: Run 'pyvm update' to upgrade Python")
+            click.echo("\n💡 Tip: Run 'pyrehearse update' to upgrade Python")
             sys.exit(1)
         else:
             sys.exit(0)
@@ -189,9 +197,9 @@ def install(
     """Install a specific Python version.
 
     Examples:
-        pyvm install 3.12.1
-        pyvm install 3.11.5 --yes
-        pyvm install 3.12.1 --installer pyenv
+        pyrehearse install 3.12.1
+        pyrehearse install 3.11.5 --yes
+        pyrehearse install 3.12.1 --installer pyenv
     """
 
     if dry_run:
@@ -446,7 +454,7 @@ def list_versions(show_all: bool, no_color: bool, output_json: bool) -> None:
                     click.echo(line)
 
             click.echo(f"\n * = your installed version ({local_ver})")
-            click.echo("\nUse 'pyvm list --all' to see all patch versions")
+            click.echo("\nUse 'pyrehearse list --all' to see all patch versions")
 
             if not no_color:
                 click.secho("  ● ", fg="green", nl=False)
@@ -458,7 +466,7 @@ def list_versions(show_all: bool, no_color: bool, output_json: bool) -> None:
                 click.secho("● ", fg="cyan", nl=False)
                 click.echo("pre-release")
 
-        click.echo("Install with: pyvm install <version>")
+        click.echo("Install with: pyrehearse install <version>")
 
     except KeyboardInterrupt:
         click.echo("\n\nOperation cancelled.")
@@ -554,7 +562,7 @@ def tui() -> None:
         run_tui()
     except ImportError:
         click.echo("❌ TUI mode requires the 'textual' package.")
-        click.echo("Install it with: pip install pyvm-updater[tui]")
+        click.echo("Install it with: pip install pyrehearse")
         click.echo("Or: pip install textual")
         sys.exit(1)
 
@@ -619,7 +627,7 @@ def info(output_json: bool) -> None:
     help="Set a config value (e.g., --set general.preferred_installer pyenv)",
 )
 def config(show: bool, init_config: bool, path: bool, set_kv: tuple[str, str] | None) -> None:
-    """View or manage pyvm configuration."""
+    """View or manage pyrehearse configuration."""
     from .config import CONFIG_FILE, get_config
 
     if path:
@@ -696,7 +704,7 @@ def config(show: bool, init_config: bool, path: bool, set_kv: tuple[str, str] | 
 
     click.echo(f"\nConfig file: {CONFIG_FILE}")
     if not CONFIG_FILE.exists():
-        click.echo("(Using defaults. Run 'pyvm config --init' to create config file.)")
+        click.echo("(Using defaults. Run 'pyrehearse config --init' to create config file.)")
 
 
 # Venv subcommand group
@@ -722,9 +730,9 @@ def venv_create(
     """Create a new virtual environment.
 
     Examples:
-        pyvm venv create myproject
-        pyvm venv create myproject --python 3.12
-        pyvm venv create myproject --requirements requirements.txt
+        pyrehearse venv create myproject
+        pyrehearse venv create myproject --python 3.12
+        pyrehearse venv create myproject --requirements requirements.txt
     """
     from pathlib import Path as PathLib
 
@@ -776,7 +784,7 @@ def venv_list(as_json: bool) -> None:
             click.echo("[]")
         else:
             click.echo("No virtual environments found.")
-            click.echo("\nCreate one with: pyvm venv create <name>")
+            click.echo("\nCreate one with: pyrehearse venv create <name>")
         return
 
     if as_json:
@@ -860,7 +868,7 @@ def venv_rename(old_name: str, new_name: str) -> None:
 
     Moves the venv folder on disk and updates the internal registry.
 
-    Example: pyvm venv rename old-project new-project
+    Example: pyrehearse venv rename old-project new-project
     """
     from .venv import rename_venv
 
@@ -882,7 +890,7 @@ def venv_duplicate(source_name: str, new_name: str) -> None:
     Copies the venv folder and fixes internal paths so the clone works
     independently of the original.
 
-    Example: pyvm venv duplicate base-env experimental-env
+    Example: pyrehearse venv duplicate base-env experimental-env
     """
     from .venv import duplicate_venv
 
@@ -898,7 +906,7 @@ def venv_duplicate(source_name: str, new_name: str) -> None:
 @cli.command()
 def doctor():
     """Run a health check of the environment."""
-    click.secho("🩺 Running pyvm-updater health check...", fg="cyan", bold=True)
+    click.secho("🩺 Running pyrehearse health check...", fg="cyan", bold=True)
     click.echo("-" * 40)
 
     all_passed = True
@@ -922,7 +930,7 @@ def doctor():
         all_passed = False
 
     # 3. Check Write Permissions
-    # pyvm typically uses ~/.config/pyvm or the current directory for logs/configs
+    # pyrehearse typically uses ~/.config/pyvm or the current directory for logs/configs
     target_dir = os.path.expanduser("~")
     if os.access(target_dir, os.W_OK):
         click.secho(f" [✓] Permissions: Write access to {target_dir} confirmed", fg="green")
@@ -972,7 +980,7 @@ def use_version(version: str) -> None:
                 if not v.get("default"):
                     click.echo(f"  - {v['version']}")
 
-            click.echo(f"\nInstall it with: pyvm install {version}")
+            click.echo(f"\nInstall it with: pyrehearse install {version}")
             sys.exit(1)
 
         click.echo(f"Found Python {version} at: {python_exe}")

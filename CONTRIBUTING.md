@@ -1,4 +1,4 @@
-# Contributing to pyvm
+# Contributing to pyrehearse
 
 Thank you for your interest in contributing to pyvm. This document provides guidelines for contributing to the project.
 
@@ -25,8 +25,8 @@ Thank you for your interest in contributing to pyvm. This document provides guid
 
 ```bash
 # Clone the repository
-git clone https://github.com/shreyasmene06/pyvm-updater.git
-cd pyvm-updater
+git clone https://github.com/shreyasmene06/pyrehearse.git
+cd pyrehearse
 
 # Create and activate virtual environment
 python3 -m venv .venv
@@ -39,7 +39,7 @@ pip install -e ".[dev]"
 ## Project Structure
 
 ```
-pyvm-updater/
+pyrehearse/
 ├── src/pyvm_updater/       # Main package
 │   ├── __init__.py         # Package metadata
 │   ├── cli.py              # CLI commands (click)
@@ -149,7 +149,7 @@ When reporting bugs, include:
 
 - Operating system and version
 - Python version (`python3 --version`)
-- pyvm version (`pyvm --version`)
+- pyrehearse version (`pyrehearse --version`)
 - Exact command that caused the issue
 - Full error message and traceback
 - Expected behavior

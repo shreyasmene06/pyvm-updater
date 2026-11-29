@@ -1,0 +1,7 @@
+# Derived from Pastas v1.7.0 and limited to the selected tests and migration window.
+numpy>=1.22.4,<2.2
+numba>=0.55.2,<0.62
+matplotlib==3.9.4
+pandas==2.2.3
+scipy==1.14.1
+pytest==8.3.4

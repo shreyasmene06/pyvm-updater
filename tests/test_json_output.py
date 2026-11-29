@@ -15,7 +15,7 @@ def runner():
 
 
 class TestCheckJson:
-    """Tests for pyvm check --json."""
+    """Tests for pyrehearse check --json."""
 
     @patch("pyvm_updater.cli.check_python_version")
     def test_check_json_output_is_valid(self, mock_check, runner):
@@ -46,7 +46,7 @@ class TestCheckJson:
 
 
 class TestInfoJson:
-    """Tests for pyvm info --json."""
+    """Tests for pyrehearse info --json."""
 
     def test_info_json_output_is_valid(self, runner):
         result = runner.invoke(cli, ["info", "--json"])
@@ -67,7 +67,7 @@ class TestInfoJson:
 
 
 class TestListJson:
-    """Tests for pyvm list --json."""
+    """Tests for pyrehearse list --json."""
 
     @patch("pyvm_updater.cli.get_active_python_releases")
     def test_list_json_releases(self, mock_releases, runner):

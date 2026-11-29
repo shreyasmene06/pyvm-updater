@@ -1,13 +1,13 @@
 # Quick Reference
 
-Command reference for pyvm version 2.2.0.
+Command reference for PyRehearse.
 
 ## CLI Commands
 
 ### Version Check
 
 ```bash
-pyvm check
+pyrehearse check
 ```
 
 Check your current Python version against the latest stable release.
@@ -16,97 +16,105 @@ Check your current Python version against the latest stable release.
 
 ```bash
 # Show active release series
-pyvm list
+pyrehearse list
 
 # Show all versions including patches
-pyvm list --all
+pyrehearse list --all
 ```
 
 ### Install Python
 
 ```bash
 # Install specific version
-pyvm install 3.12.8
+pyrehearse install 3.12.8
 
 # Install without confirmation
-pyvm install 3.12.8 -y
+pyrehearse install 3.12.8 -y
 ```
 
 ### Update Python
 
 ```bash
 # Update to latest
-pyvm update
+pyrehearse update
 
 # Update to specific version
-pyvm update --version 3.12.0
+pyrehearse update --version 3.12.0
 
 # Update without confirmation
-pyvm update --auto
+pyrehearse update --auto
 ```
+
+### Rehearse a Python Upgrade
+
+```bash
+pyrehearse migrate --from 3.12 --to 3.13 --lock requirements.lock.txt -- python -m pytest -q
+```
+
+See the [migration guide](MIGRATION.md) for supported lockfiles, candidate dependency changes, and JSON reports.
 
 ### Remove Python
 
 ```bash
 # Remove specific version
-pyvm remove 3.11.5
+pyrehearse remove 3.11.5
 
 # Remove without confirmation
-pyvm remove 3.11.5 -y
+pyrehearse remove 3.11.5 -y
 ```
 
 ### Rollback
 
 ```bash
 # Undo last installation
-pyvm rollback
+pyrehearse rollback
 
 # Rollback without confirmation
-pyvm rollback -y
+pyrehearse rollback -y
 ```
 
 ### System Information
 
 ```bash
-pyvm info
+pyrehearse info
 ```
 
 ### Configuration
 
 ```bash
 # View configuration
-pyvm config
+pyrehearse config
 
 # Create default config file
-pyvm config --init
+pyrehearse config --init
 
 # Show config file path
-pyvm config --path
+pyrehearse config --path
 ```
 
 ### Virtual Environments
 
 ```bash
 # Create environment
-pyvm venv create myproject
+pyrehearse venv create myproject
 
 # Create with specific Python
-pyvm venv create myproject --python 3.12
+pyrehearse venv create myproject --python 3.12
 
 # List environments
-pyvm venv list
+pyrehearse venv list
 
 # Show activation command
-pyvm venv activate myproject
+pyrehearse venv activate myproject
 
 # Remove environment
-pyvm venv remove myproject
+pyrehearse venv remove myproject
 ```
 
 ### Interactive TUI
 
 ```bash
-pyvm tui
+pyrehearse tui
 ```
 
 ## TUI Keyboard Shortcuts
@@ -131,19 +139,19 @@ pyvm tui
 
 ```bash
 # Show version
-pyvm --version
-pyvm -v
+pyrehearse --version
+pyrehearse -v
 
 # Show help
-pyvm --help
+pyrehearse --help
 
 # Enable verbose output
-pyvm --verbose check
-pyvm -V check
+pyrehearse --verbose check
+pyrehearse -V check
 
 # Suppress non-essential output
-pyvm --quiet check
-pyvm -q check
+pyrehearse --quiet check
+pyrehearse -q check
 ```
 
 ## Exit Codes
@@ -175,7 +183,7 @@ theme = "dark"
 
 ## Installation Priority
 
-pyvm uses this order when installing Python:
+pyrehearse uses this order when installing Python:
 
 Linux:
 1. mise
@@ -210,7 +218,7 @@ py --list
 ### Check if update available
 
 ```bash
-pyvm check
+pyrehearse check
 # Exit code 0 = up-to-date
 # Exit code 1 = update available
 ```
@@ -218,16 +226,16 @@ pyvm check
 ### Automated update in scripts
 
 ```bash
-if ! pyvm check; then
-    pyvm update --auto
+if ! pyrehearse check; then
+    pyrehearse update --auto
 fi
 ```
 
 ### Install and create venv
 
 ```bash
-pyvm install 3.12.8
-pyvm venv create myproject --python 3.12
+pyrehearse install 3.12.8
+pyrehearse venv create myproject --python 3.12
 ```
 
 ## Files and Locations
@@ -249,13 +257,13 @@ export PATH="$HOME/.local/bin:$PATH"
 ### Permission denied
 
 ```bash
-pip install --user pyvm-updater
+pip install --user pyrehearse
 ```
 
 ### externally-managed-environment
 
 ```bash
-pip install --user pyvm-updater
+pip install --user pyrehearse
 # or
-pipx install pyvm-updater
+pipx install pyrehearse
 ```
