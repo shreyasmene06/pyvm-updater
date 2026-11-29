@@ -4,7 +4,7 @@
 
 ## Overview
 
-Formerly published as `pyvm-updater`. Use `pyrehearse` for new commands. The `pyvm` alias, existing configuration and data paths, and plugin imports remain supported.
+Formerly published as `pyvm-updater`. Use `pyrehearse` for new commands. The `pyvm` alias, existing configuration and data paths, and plugin imports remain supported. See the [release history](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/RELEASE_HISTORY.md) for older versions.
 
 **Documentation**: [Installation Guide](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/INSTALL.md) | [Quick Start](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/QUICKSTART.md) | [Quick Reference](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/QUICK_REFERENCE.md)
 

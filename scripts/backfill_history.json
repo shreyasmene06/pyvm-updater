@@ -1,0 +1,42 @@
+{
+  "1.0.2": {
+    "url": "https://files.pythonhosted.org/packages/5b/9e/bac6db73e67d2238d105b1530990e17b90d556d905f17154f47d7ab486e5/pyvm_updater-1.0.2.tar.gz",
+    "sha256": "cf85d7c78c27a2e5a798e0ed8912c512fefbb3e9cf3a9331b8c6656b10efdfe9"
+  },
+  "1.1.0": {
+    "url": "https://files.pythonhosted.org/packages/6b/1d/fd3fb1a1ab993421f6cc3abc31afce5162d4574b1b73a7a3388b59c625ad/pyvm_updater-1.1.0.tar.gz",
+    "sha256": "141fd7e120650156712db7b3f93928dc81051f235cfa0f0bd5bfe0060575f6a6"
+  },
+  "1.2.0": {
+    "url": "https://files.pythonhosted.org/packages/a2/f5/4d62b0771e0fc6f1ec4cb2c218b2e943031686562a98fe17afd09184b4ef/pyvm_updater-1.2.0.tar.gz",
+    "sha256": "ba78cec480ac0f26b9a4e14bbf12ad521594773e9bc79b62ae7ecde0d5e87802"
+  },
+  "1.2.1": {
+    "url": "https://files.pythonhosted.org/packages/e5/50/4c65695437e3d44b7ba6e4b1ff1a3c546f834b98dceb499154d7755ecb05/pyvm_updater-1.2.1.tar.gz",
+    "sha256": "be9fb27cb2cdf439608b547254c7b79d096ddd0768dbea2dce075c5238996344"
+  },
+  "1.2.2": {
+    "url": "https://files.pythonhosted.org/packages/74/c5/ee7aaf8c1516f09b8e1b298ba2e14bdbbfbcfd94e5f553455436711fcc93/pyvm_updater-1.2.2.tar.gz",
+    "sha256": "21092da9a0ed9806c083d0af94532aba2243d3438e2a3371c89557139a7e9d7e"
+  },
+  "1.2.3": {
+    "url": "https://files.pythonhosted.org/packages/45/63/7e1fde34bbd0cc20456377f053262eb29c98ad57b1a10c1d57e0884b300f/pyvm_updater-1.2.3.tar.gz",
+    "sha256": "180ac933e6a55d632fce8987acfb71b289c8fcfc69eb3de90edbcdbde478c22c"
+  },
+  "2.0.0": {
+    "url": "https://files.pythonhosted.org/packages/4d/52/b4ab5b18d2ad40e9f6a5b65fde153f0d8f6954ace6eab9b80386e3b97ebb/pyvm_updater-2.0.0.tar.gz",
+    "sha256": "8860f1d838b91dee14eae02c9fa49a5c863e3d9c7aea2be7bc27e35736a7bee9"
+  },
+  "2.0.1": {
+    "url": "https://files.pythonhosted.org/packages/8c/4c/31000e04e8cd0c83004a06d15249226d8979415015a2fdbcfbdaf9d1bb1e/pyvm_updater-2.0.1.tar.gz",
+    "sha256": "8abc381a88d97ceeb9aaf5dcaa90ac13a3877f930d70ea2e1440ef1a7667a3eb"
+  },
+  "2.1.0": {
+    "url": "https://files.pythonhosted.org/packages/62/0c/2160039f11e3fc3ea3dda4e2050daac5be9fc53e3a2a0ca865b675a56395/pyvm_updater-2.1.0.tar.gz",
+    "sha256": "731bcc3fc026d480ed064c391c8daf1077d72e72670f0d62c6d5a2a6c8304427"
+  },
+  "2.2.0": {
+    "url": "https://files.pythonhosted.org/packages/be/af/f7f4c5d8f859b339093c3f85fdc88c6be3eeb48bf92aab616208dd149488/pyvm_updater-2.2.0.tar.gz",
+    "sha256": "85704c552247b6aed6f7afe21b26afd68262ce5fde848f4ca9dc0817e3b6ca07"
+  }
+}
