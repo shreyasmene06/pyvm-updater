@@ -6,7 +6,7 @@ PyRehearse compares your current and target Python versions using the same commi
 
 [![PyPI version](https://img.shields.io/pypi/v/pyrehearse)](https://pypi.org/project/pyrehearse/) [![Python versions](https://img.shields.io/pypi/pyversions/pyrehearse)](https://pypi.org/project/pyrehearse/) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/shreyasmene06/pyrehearse/blob/main/LICENSE)
 
-[Install](#install) · [Rehearse an upgrade](#rehearse-your-own-upgrade) · [Manage Python runtimes](#manage-python-runtimes)
+[Install](#install) · [Rehearse an upgrade](#rehearse-your-own-upgrade) · [Interactive workspace](#interactive-workspace) · [Manage Python runtimes](#manage-python-runtimes)
 
 ## A real upgrade rehearsal
 
@@ -50,6 +50,12 @@ Each run uses the same committed source and a fresh virtual environment. PyRehea
 
 Add `--json` for a CI artifact with the Git commit, runtime versions, results, and any candidate lockfile. Exit status `0` means the original pins passed on both runtimes. Status `1` means the original pins failed on the target after the baseline passed, even when the candidate succeeds. Status `2` means the result is inconclusive. [Migration guide](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/MIGRATION.md)
 
+## Interactive workspace
+
+![PyRehearse TUI comparing Python 3.12 and 3.14. The original pins fail to install on 3.14, then the candidate pins pass the same smoke test. The demo opens the candidate lock and test output.](docs/tui-demo.gif)
+
+Run `pyrehearse tui` from your project. Enter the baseline and target versions, the committed lockfile, and your test command. Press **Ctrl+R** to run the comparison. The report shows the outcome, stage output, and any candidate pin changes. Use **F2** to open runtime tools and **Esc** to return.
+
 ## Manage Python runtimes
 
 Use the CLI or interactive terminal interface on Linux, macOS, and Windows.
@@ -60,7 +66,6 @@ Use the CLI or interactive terminal interface on Linux, macOS, and Windows.
 | Browse available versions | `pyrehearse list` |
 | Install another Python version | `pyrehearse install 3.13.9` |
 | Create a virtual environment with that runtime | `pyrehearse venv create project --python 3.13` |
-| Browse and manage versions interactively | `pyrehearse tui` |
 | Find your configuration file | `pyrehearse config --path` |
 
 [Quick start](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/QUICKSTART.md) · [Command reference](https://github.com/shreyasmene06/pyrehearse/blob/main/docs/QUICK_REFERENCE.md) · [Contributing](https://github.com/shreyasmene06/pyrehearse/blob/main/CONTRIBUTING.md)

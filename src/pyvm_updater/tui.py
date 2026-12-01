@@ -10,7 +10,7 @@ import sys
 from typing import Any, Optional
 
 try:
-    from textual import work
+    from textual import on, work
     from textual.app import App, ComposeResult
     from textual.binding import Binding
     from textual.containers import Container, Horizontal, Vertical
@@ -33,6 +33,7 @@ from .installers import (
     update_python_macos,
     update_python_windows,
 )
+from .rehearsal_tui import RehearsalScreen
 from .utils import get_os_info
 from .version import check_python_version, get_active_python_releases, get_installed_python_versions
 from .wizard import WizardScreen
@@ -140,10 +141,11 @@ class AvailableList(ListView):
 
 
 class MainScreen(Screen):
-    """Main TUI screen with navigable panels"""
+    """Browse and manage Python runtimes."""
 
     BINDINGS = [
-        Binding("q", "quit", "Quit"),
+        Binding("escape,f2", "back_to_rehearsal", "Rehearsal", key_display="Esc"),
+        Binding("q", "quit", "Quit", show=False),
         Binding("r", "refresh", "Refresh"),
         Binding("u", "update_latest", "Update"),
         Binding("b", "rollback", "Rollback"),
@@ -164,14 +166,6 @@ class MainScreen(Screen):
         padding: 1 2;
     }
 
-    #title-box {
-        height: auto;
-        text-align: center;
-        padding: 0 2;
-        margin-bottom: 1;
-        border-bottom: solid $primary;
-    }
-
     #content-area {
         height: 1fr;
         layout: horizontal;
@@ -185,11 +179,11 @@ class MainScreen(Screen):
         background: $surface;
     }
 
-    .panel:first-child {
+    #installed-panel {
         margin-left: 0;
     }
 
-    .panel:last-child {
+    #status-panel {
         margin-right: 0;
     }
 
@@ -240,12 +234,12 @@ class MainScreen(Screen):
         margin-top: 1;
         layout: horizontal;
         align: center middle;
-        padding: 1 0;
+        padding: 0;
     }
 
-    Button {
-        margin: 0 1;
-        min-width: 14;
+    #button-area Button {
+        width: 1fr;
+        min-width: 8;
     }
 
     #status-bar {
@@ -266,12 +260,6 @@ class MainScreen(Screen):
         display: block;
     }
 
-    #hint-bar {
-        height: auto;
-        text-align: center;
-        padding: 0;
-        color: $text-muted;
-    }
     """
 
     def __init__(self):
@@ -288,17 +276,9 @@ class MainScreen(Screen):
         yield Header(show_clock=True)
 
         with Container(id="main-container"):
-            yield Static("[bold]PYTHON VERSION MANAGER[/bold]", id="title-box")
-
             with Container(id="loading"):
                 yield LoadingIndicator()
-                yield Label("Loading...")
-
-            yield Static(
-                "[dim]Tab: switch panels | Arrow keys: navigate | Enter: install | X: remove | "
-                "R: refresh | U: update | B: rollback | T: theme | Q: quit[/dim]",
-                id="hint-bar",
-            )
+                yield Label("Checking runtimes…")
 
             with Horizontal(id="content-area"):
                 with Vertical(classes="panel", id="installed-panel"):
@@ -306,7 +286,7 @@ class MainScreen(Screen):
                     yield InstalledList(id="installed-list")
 
                 with Vertical(classes="panel", id="available-panel"):
-                    yield Static("AVAILABLE (Click/Enter to install)", classes="panel-title", id="available-title")
+                    yield Static("AVAILABLE", classes="panel-title", id="available-title")
                     yield AvailableList(id="available-list")
 
                 with Vertical(classes="panel", id="status-panel"):
@@ -315,11 +295,11 @@ class MainScreen(Screen):
                         yield Static(id="status-info")
 
             with Horizontal(id="button-area"):
-                yield Button("Refresh [R]", id="refresh-btn", variant="default")
-                yield Button("Update to Latest [U]", id="update-btn", variant="primary")
-                yield Button("Wizard [W]", id="wizard-btn", variant="default")
-                yield Button("Rollback [B]", id="rollback-btn", variant="warning")
-                yield Button("Quit [Q]", id="quit-btn", variant="error")
+                yield Button("Refresh", id="refresh-btn", variant="default")
+                yield Button("Update", id="update-btn", variant="primary")
+                yield Button("Wizard", id="wizard-btn", variant="default")
+                yield Button("Rollback", id="rollback-btn", variant="warning")
+                yield Button("Back", id="back-btn")
 
             yield StatusBar(id="status-bar")
 
@@ -521,9 +501,9 @@ class MainScreen(Screen):
         success = False
 
         def do_installation():
-            print(f"\n{'=' * 50}")
+            print(f"\n{'='*50}")
             print(f"Installing Python {version}")
-            print(f"{'=' * 50}\n")
+            print(f"{'='*50}\n")
 
             if os_name == "windows":
                 return update_python_windows(version)
@@ -539,12 +519,12 @@ class MainScreen(Screen):
             # Suspend TUI, run installation, then resume
             with self.app.suspend():
                 success = do_installation()
-                print(f"\n{'=' * 50}")
+                print(f"\n{'='*50}")
                 if success:
                     print("Installation complete!")
                 else:
                     print("Installation may have had issues.")
-                print(f"{'=' * 50}")
+                print(f"{'='*50}")
                 print("\nPress Enter to return to TUI...")
                 try:
                     input()
@@ -580,9 +560,9 @@ class MainScreen(Screen):
         success = False
 
         def do_switch():
-            print(f"\n{'=' * 50}")
+            print(f"\n{'='*50}")
             print(f"Switching default Python to {version}")
-            print(f"{'=' * 50}\n")
+            print(f"{'='*50}\n")
 
             target_path = None
             for v in get_installed_python_versions():
@@ -634,7 +614,7 @@ class MainScreen(Screen):
         try:
             with self.app.suspend():
                 success = do_switch()
-                print(f"\n{'=' * 50}")
+                print(f"\n{'='*50}")
                 print("\nPress Enter to return to TUI...")
                 try:
                     input()
@@ -662,12 +642,12 @@ class MainScreen(Screen):
         success = False
 
         def do_installation():
-            print(f"\n{'=' * 50}")
+            print(f"\n{'='*50}")
             print(f"Wizard: Installing Python {version}")
             print(f"Installer: {options['installer']}")
             if options.get("install_path"):
                 print(f"Path: {options['install_path']}")
-            print(f"{'=' * 50}\n")
+            print(f"{'='*50}\n")
 
             # Prepare installer-specific arguments
             installer_kwargs = options.copy()
@@ -691,12 +671,12 @@ class MainScreen(Screen):
         try:
             with self.app.suspend():
                 success = do_installation()
-                print(f"\n{'=' * 50}")
+                print(f"\n{'='*50}")
                 if success:
                     print("Installation complete!")
                 else:
                     print("Installation had issues.")
-                print(f"{'=' * 50}")
+                print(f"{'='*50}")
                 print("\nPress Enter to return to TUI...")
                 try:
                     input()
@@ -791,8 +771,8 @@ class MainScreen(Screen):
             self.action_start_wizard()
         elif event.button.id == "rollback-btn":
             self.action_rollback()
-        elif event.button.id == "quit-btn":
-            self.action_quit()
+        elif event.button.id == "back-btn":
+            self.action_back_to_rehearsal()
 
     def on_list_view_selected(self, event: ListView.Selected) -> None:
         if event.list_view.id == "available-list":
@@ -917,6 +897,9 @@ class MainScreen(Screen):
 
     def action_quit(self) -> None:
         self.app.exit()
+
+    def action_back_to_rehearsal(self) -> None:
+        self.app.pop_screen()
 
     def action_help(self) -> None:
         self.app.push_screen(HelpScreen())
@@ -1053,7 +1036,8 @@ class HelpScreen(Screen):
   T         Toggle theme
   B         Rollback last action
   ?         This help
-  Q         Quit
+  Esc       Return to rehearsal
+  Ctrl+Q    Quit
 
 [bold]CLI Commands[/bold]
   pyrehearse list       List versions
@@ -1076,17 +1060,14 @@ class PyvmTUI(App):
     """Main TUI Application"""
 
     TITLE = "PyRehearse"
-    SUB_TITLE = "Python versions"
+    SUB_TITLE = "Python runtimes"
+    BINDINGS = [Binding("ctrl+q", "quit", "Quit", key_display="^Q", priority=True)]
 
     CSS = """
     Screen {
         background: $background;
     }
     """
-
-    SCREENS = {
-        "main": MainScreen,
-    }
 
     def on_mount(self) -> None:
         # Apply saved theme preference from config
@@ -1109,7 +1090,18 @@ class PyvmTUI(App):
             elif saved in ("dark", "textual-dark"):
                 self.dark = True
 
-        self.push_screen("main")
+        self.push_screen(RehearsalScreen())
+
+    @on(RehearsalScreen.OpenRuntimes)
+    def open_runtimes(self) -> None:
+        self.push_screen(MainScreen())
+
+    async def action_quit(self) -> None:
+        screen = self.screen
+        if isinstance(screen, RehearsalScreen) and screen.cancel is not None:
+            screen.action_cancel_comparison()
+            return
+        await super().action_quit()
 
 
 def run_tui():

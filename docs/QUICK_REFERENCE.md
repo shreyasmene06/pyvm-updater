@@ -117,7 +117,18 @@ pyrehearse venv remove myproject
 pyrehearse tui
 ```
 
-## TUI Keyboard Shortcuts
+Run the same upgrade comparison as `migrate` from the Setup pane. Enable **Try candidate pins** and provide the committed direct requirements file to try a candidate after a target dependency failure. Review the outcome in **Summary**, stage logs in **Output**, and dependency changes and the candidate lock in **Pins**.
+
+| Key | Rehearsal action |
+|-----|------------------|
+| Tab / Shift+Tab | Move between fields and controls |
+| Ctrl+R | Run the comparison |
+| F6 | Switch between Setup and Report |
+| F8 | Cancel the comparison |
+| F2 | Open runtime tools |
+| Ctrl+Q | Quit |
+
+### Runtime shortcuts
 
 | Key | Action |
 |-----|--------|
@@ -133,7 +144,8 @@ pyrehearse tui
 | R | Refresh data |
 | T | Toggle theme |
 | ? | Show help |
-| Q | Quit |
+| Esc | Return to rehearsal |
+| Ctrl+Q | Quit |
 
 ## Global Options
 
