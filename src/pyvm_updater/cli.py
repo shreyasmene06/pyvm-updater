@@ -555,7 +555,7 @@ def update(
 
 @cli.command()
 def tui() -> None:
-    """Launch the interactive TUI interface."""
+    """Open the upgrade rehearsal and Python runtime workspace."""
     try:
         from .tui import run_tui
 

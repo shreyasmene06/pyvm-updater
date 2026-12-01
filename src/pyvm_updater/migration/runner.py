@@ -11,9 +11,12 @@ import signal
 import subprocess  # nosec B404
 import tarfile
 import tempfile
+import time
 from dataclasses import dataclass, field
+from functools import partial
 from pathlib import Path
-from typing import BinaryIO
+from threading import Event
+from typing import BinaryIO, Callable
 
 from packaging.version import Version
 
@@ -85,7 +88,43 @@ def _tail(file: BinaryIO) -> str:
     return prefix + file.read().decode("utf-8", errors="replace")
 
 
-def _run(name: str, command: tuple[str, ...], cwd: Path, env: dict[str, str], timeout: int) -> Stage:
+class _Cancelled(Exception):
+    pass
+
+
+StageRunner = Callable[[str, tuple[str, ...], Path, dict[str, str], int], Stage]
+
+
+def _wait(process: subprocess.Popen, timeout: int, cancel: Event | None) -> int:
+    if cancel is None:
+        return process.wait(timeout=timeout)
+
+    deadline = time.monotonic() + timeout
+    while not cancel.is_set():
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise subprocess.TimeoutExpired(process.args, timeout)
+        try:
+            return process.wait(timeout=min(remaining, 0.2))
+        except subprocess.TimeoutExpired:
+            continue
+    raise _Cancelled
+
+
+def _run(
+    name: str,
+    command: tuple[str, ...],
+    cwd: Path,
+    env: dict[str, str],
+    timeout: int,
+    *,
+    cancel: Event | None = None,
+    on_stage: Callable[[str], None] | None = None,
+) -> Stage:
+    if cancel is not None and cancel.is_set():
+        raise _Cancelled
+    if on_stage is not None:
+        on_stage(name)
     with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
         try:
             # The test command is an argument vector, and timeout cleanup is
@@ -101,15 +140,15 @@ def _run(name: str, command: tuple[str, ...], cwd: Path, env: dict[str, str], ti
             ) as process:
                 status = "passed"
                 try:
-                    if process.wait(timeout=timeout) != 0:
+                    if _wait(process, timeout, cancel) != 0:
                         status = "failed"
-                except (subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
+                except (subprocess.TimeoutExpired, KeyboardInterrupt, _Cancelled) as exc:
                     try:
                         os.killpg(process.pid, signal.SIGKILL)
                     except ProcessLookupError:
                         pass
                     process.wait()
-                    if isinstance(exc, KeyboardInterrupt):
+                    if not isinstance(exc, subprocess.TimeoutExpired):
                         raise
                     status = "timeout"
                 return Stage(name, command, status, process.returncode, _tail(stdout), _tail(stderr))
@@ -129,7 +168,7 @@ def _environment(home: Path) -> dict[str, str]:
 
 
 def _interpreter(
-    expected: str, selected: Path | None, uv: tuple[str, ...], work: Path, timeout: int
+    expected: str, selected: Path | None, uv: tuple[str, ...], work: Path, timeout: int, run_stage: StageRunner
 ) -> tuple[str, str]:
     env = _environment(work)
     if selected is None:
@@ -140,10 +179,10 @@ def _interpreter(
             item for item in os.environ.get("PATH", os.defpath).split(os.pathsep) if os.path.isabs(item)
         )
         request = uv + ("python", "find", "--no-project", "--system", expected)
-        selected = Path(_checked(_run(f"Find Python {expected}", request, work, discovery, timeout)))
+        selected = Path(_checked(run_stage(f"Find Python {expected}", request, work, discovery, timeout)))
 
     command = (str(selected.absolute()), "-I", "-S", "-c", _PROBE)
-    result = _checked(_run(f"Verify Python {expected}", command, work, env, timeout))
+    result = _checked(run_stage(f"Verify Python {expected}", command, work, env, timeout))
     try:
         version, executable, implementation, free_threaded = json.loads(result)
     except ValueError as exc:
@@ -167,6 +206,7 @@ def _run_tests(
     uv: tuple[str, ...],
     install_flags: tuple[str, ...],
     request: MigrationRequest,
+    run_stage: StageRunner,
 ) -> Run:
     version, executable = interpreter
     run = Run(name, version)
@@ -189,7 +229,8 @@ def _run_tests(
         ("dependencies", uv + ("pip", "check", "--python", python)),
     )
     for stage_name, command in stages:
-        stage = _run(stage_name, command, folder, env, request.timeout)
+        stage = run_stage(f"{name.capitalize()} · {stage_name}", command, folder, env, request.timeout)
+        stage.name = stage_name
         run.stages.append(stage)
         if stage.status != "passed":
             return run
@@ -197,7 +238,9 @@ def _run_tests(
     env["PATH"] = str(scripts) + os.pathsep + env["PATH"]
     env["VIRTUAL_ENV"] = str(venv)
     command = (str(scripts / request.test[0]), *request.test[1:])
-    run.stages.append(_run("tests", command, checkout, env, request.timeout))
+    tests = run_stage(f"{name.capitalize()} · tests", command, checkout, env, request.timeout)
+    tests.name = "tests"
+    run.stages.append(tests)
     return run
 
 
@@ -215,9 +258,15 @@ def _validate(request: MigrationRequest) -> None:
         raise MigrationError("--rehearse requires --requirements.")
 
 
-def migrate(request: MigrationRequest) -> Report:
+def migrate(
+    request: MigrationRequest,
+    *,
+    cancel: Event | None = None,
+    on_stage: Callable[[str], None] | None = None,
+) -> Report:
     report = Report()
     try:
+        run_stage = partial(_run, cancel=cancel, on_stage=on_stage)
         _validate(request)
         git_path, uv_path = shutil.which("git"), shutil.which("uv")
         if not git_path or not uv_path:
@@ -225,7 +274,12 @@ def migrate(request: MigrationRequest) -> Report:
         git = (str(Path(git_path).absolute()),)
         uv = (str(Path(uv_path).absolute()),) + _UV_FLAGS
         with tempfile.TemporaryDirectory(prefix="pyrehearse-migrate-") as temporary:
-            _migrate(request, report, Path(temporary), git, uv)
+            _migrate(request, report, Path(temporary), git, uv, run_stage)
+    except _Cancelled:
+        report.status, report.exit_code = "cancelled", 2
+        report.reason = "Comparison cancelled."
+        if report.candidate_status == "resolving":
+            report.candidate_status = "unverified"
     except (MigrationError, OSError, UnicodeError, tarfile.TarError) as exc:
         if report.exit_code != 1:
             report.status = "inconclusive"
@@ -236,20 +290,29 @@ def migrate(request: MigrationRequest) -> Report:
     return report
 
 
-def _migrate(request: MigrationRequest, report: Report, work: Path, git: tuple[str, ...], uv: tuple[str, ...]) -> None:
+def _migrate(
+    request: MigrationRequest,
+    report: Report,
+    work: Path,
+    git: tuple[str, ...],
+    uv: tuple[str, ...],
+    run_stage: StageRunner,
+) -> None:
     env = _environment(work)
     repo = request.repository.absolute()
-    report.uv_version = _checked(_run("Check uv", uv + ("--version",), work, env, request.timeout))
+    report.uv_version = _checked(run_stage("Check uv", uv + ("--version",), work, env, request.timeout))
     ref = request.ref + "^{commit}"
     commit = _checked(
-        _run("Resolve Git commit", git + ("rev-parse", "--verify", "--end-of-options", ref), repo, env, request.timeout)
+        run_stage(
+            "Resolve Git commit", git + ("rev-parse", "--verify", "--end-of-options", ref), repo, env, request.timeout
+        )
     )
     if not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", commit):
         raise MigrationError("Git did not return a valid commit ID.")
     report.commit = commit
     archive = work / "project.tar"
     command = git + ("archive", "--format=tar", "--output", str(archive), commit)
-    _checked(_run("Archive Git commit", command, repo, env, request.timeout))
+    _checked(run_stage("Archive Git commit", command, repo, env, request.timeout))
     inputs = work / "inputs"
     extract_snapshot(archive, inputs)
     original = read_pins(manifest_path(inputs, request.lock))
@@ -260,8 +323,8 @@ def _migrate(request: MigrationRequest, report: Report, work: Path, git: tuple[s
         direct = read_requirements(manifest_path(inputs, request.requirements))
         requirements.write_text("".join(f"{item}\n" for item in direct), encoding="utf-8")
 
-    baseline = _interpreter(request.baseline, request.baseline_python, uv, work, min(request.timeout, 10))
-    target = _interpreter(request.target, request.target_python, uv, work, min(request.timeout, 10))
+    baseline = _interpreter(request.baseline, request.baseline_python, uv, work, min(request.timeout, 10), run_stage)
+    target = _interpreter(request.target, request.target_python, uv, work, min(request.timeout, 10), run_stage)
     if Version(target[0]) <= Version(baseline[0]):
         raise MigrationError("The resolved target interpreter must be newer than the resolved baseline.")
 
@@ -271,14 +334,14 @@ def _migrate(request: MigrationRequest, report: Report, work: Path, git: tuple[s
     else:
         flags += ("--default-index", "https://pypi.org/simple")
 
-    baseline_run = _run_tests("baseline", baseline, work, inputs, lock, uv, flags, request)
+    baseline_run = _run_tests("baseline", baseline, work, inputs, lock, uv, flags, request, run_stage)
     report.runs.append(baseline_run)
     last = baseline_run.stages[-1]
     if last.status != "passed":
         report.reason = f"Baseline did not pass the {last.name} stage. The upgrade cannot be compared."
         return
 
-    target_run = _run_tests("upgrade", target, work, inputs, lock, uv, flags, request)
+    target_run = _run_tests("upgrade", target, work, inputs, lock, uv, flags, request, run_stage)
     report.runs.append(target_run)
     last = target_run.stages[-1]
     if last.status == "passed":
@@ -292,7 +355,7 @@ def _migrate(request: MigrationRequest, report: Report, work: Path, git: tuple[s
     report.status, report.exit_code = "upgrade_failed", 1
     report.reason = f"The target failed the {last.name} stage with the original pins."
     if request.rehearse and last.name in {"install", "dependencies"}:
-        _rehearse(request, report, work, inputs, requirements, original, target, uv, flags, env)
+        _rehearse(request, report, work, inputs, requirements, original, target, uv, flags, env, run_stage)
 
 
 def _rehearse(
@@ -306,13 +369,14 @@ def _rehearse(
     uv: tuple[str, ...],
     flags: tuple[str, ...],
     env: dict[str, str],
+    run_stage: StageRunner,
 ) -> None:
     report.candidate_status = "resolving"
     candidate = work / "candidate.txt"
     candidate.write_text(write_pins(original), encoding="utf-8")
     command = uv + ("pip", "compile", "--python", target[1], "--no-sources") + flags
     command += ("-o", str(candidate), str(requirements))
-    report.resolution = _run("resolve", command, work, env, request.timeout)
+    report.resolution = run_stage("resolve", command, work, env, request.timeout)
     if report.resolution.status != "passed":
         report.candidate_status = "resolution_failed"
         return
@@ -328,6 +392,6 @@ def _rehearse(
         if original.get(name) != proposed.get(name)
     ]
     candidate.write_text(report.candidate_lock, encoding="utf-8")
-    run = _run_tests("rehearsal", target, work, snapshot, candidate, uv, flags, request)
+    run = _run_tests("rehearsal", target, work, snapshot, candidate, uv, flags, request, run_stage)
     report.runs.append(run)
     report.candidate_status = "verified" if run.stages[-1].status == "passed" else "unverified"
